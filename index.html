@@ -3,61 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Pemeriksaan Gigi 3D Interaktif - Visualisasi Kesehatan Gigi</title>
+    <title>Klinik Gigi 3D - Pemeriksaan Gigi Interaktif | Siap Pakai</title>
     <style>
         body {
             margin: 0;
             overflow: hidden;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
         }
-        #info {
+        /* Panel Informasi Atas */
+        .info-bar {
             position: absolute;
-            top: 20px;
-            left: 20px;
-            background: rgba(0,0,0,0.7);
-            color: white;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
             padding: 10px 20px;
-            border-radius: 8px;
-            pointer-events: none;
-            z-index: 10;
-            backdrop-filter: blur(5px);
-            font-size: 14px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-            border-left: 4px solid #ff9800;
-        }
-        #controls-panel {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            right: 20px;
-            background: rgba(30,30,40,0.85);
-            backdrop-filter: blur(8px);
-            color: white;
-            padding: 12px 16px;
-            border-radius: 30px;
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
             gap: 12px;
             z-index: 20;
             pointer-events: auto;
-            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            color: white;
             font-weight: 500;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+        .logo span {
+            background: #ff9800;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .status-text {
+            background: rgba(0,0,0,0.5);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            border-left: 3px solid #ff9800;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
         }
         button {
             background: #ff9800;
             border: none;
-            color: white;
-            padding: 8px 16px;
+            color: #1e1e2a;
+            padding: 6px 18px;
             border-radius: 40px;
-            cursor: pointer;
             font-weight: bold;
-            transition: transform 0.2s, background 0.2s;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            flex: 1;
-            text-align: center;
-            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
         }
         button:hover {
             background: #f57c00;
@@ -66,48 +76,56 @@
         button:active {
             transform: scale(0.98);
         }
-        .status {
-            background: #2c3e66;
-            padding: 8px 12px;
-            border-radius: 40px;
-            text-align: center;
-            flex: 2;
-            font-size: 13px;
-            letter-spacing: 0.5px;
+        .btn-highlight {
+            background: #dc2626;
+            color: white;
         }
-        @media (max-width: 600px) {
-            button { padding: 6px 12px; font-size: 12px; }
-            .status { font-size: 11px; }
-            #info { font-size: 10px; top: 10px; left: 10px; }
+        .btn-highlight:hover {
+            background: #b91c1c;
         }
         .instruction {
             position: absolute;
-            bottom: 80px;
-            right: 15px;
+            bottom: 16px;
+            right: 16px;
             background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            padding: 6px 14px;
+            border-radius: 24px;
+            font-size: 11px;
             color: #ccc;
-            font-size: 10px;
-            padding: 4px 8px;
-            border-radius: 8px;
             pointer-events: none;
-            z-index: 10;
+            z-index: 20;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+        @media (max-width: 680px) {
+            .info-bar { flex-direction: column; align-items: stretch; top: 12px; left: 12px; right: 12px; border-radius: 24px; }
+            .btn-group { justify-content: center; }
+            .status-text { text-align: center; }
+            .instruction { bottom: 12px; right: 12px; font-size: 9px; }
+        }
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
         }
     </style>
 </head>
 <body>
-    <div id="info">
-        🦷 <strong>Visualisasi Gigi 3D Interaktif</strong> | Sentuh / Geser untuk memeriksa dari berbagai sudut
-    </div>
-    <div id="controls-panel">
-        <div class="status" id="status-text">✨ Model Gigi | Geser layar untuk rotasi</div>
-        <button id="resetView">Reset Kamera</button>
-        <button id="highlightBtn">Sorot Gigi Bermasalah (Contoh)</button>
+    <div class="info-bar">
+        <div class="logo">
+            🦷 <strong>3D Dental Explorer</strong> <span>PRO</span>
+        </div>
+        <div class="status-text" id="statusMsg">✨ Mode inspeksi aktif | Sentuh & putar model</div>
+        <div class="btn-group">
+            <button id="resetViewBtn">⟳ Reset Kamera</button>
+            <button id="highlightBtn" class="btn-highlight">⚠️ Sorot Gigi Bermasalah</button>
+        </div>
     </div>
     <div class="instruction">
-        🖱️ Drag = Putar | Geser 2 jari = Zoom | Sentuh & putar untuk inspeksi detail
+        🖱️ 1 jari = putar | 📌 2 jari = zoom/geser | Sentuh langsung untuk inspeksi detail
     </div>
 
-    <!-- Import library Three.js dan addons -->
+    <!-- Import Three.js dan ekstensi -->
     <script type="importmap">
         {
             "imports": {
@@ -122,24 +140,23 @@
         import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
         import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
-        // --- Inisialisasi Scene, Camera, Renderers ---
+        // --- 1. Setup Scene, Camera, Renderer ---
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x071a3b); // warna latar gelap kebiruan medis
-        scene.fog = new THREE.FogExp2(0x071a3b, 0.008); // sedikit kabut untuk efek kedalaman
+        scene.background = new THREE.Color(0x051a2f);
+        scene.fog = new THREE.FogExp2(0x051a2f, 0.012);
 
-        // Kamera perspektif
-        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.set(4, 3, 5);
-        camera.lookAt(0, 0.5, 0);
+        const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(4.2, 3.2, 4.8);
+        camera.lookAt(0, 0.6, 0);
 
-        // WebGL Renderer
         const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.shadowMap.enabled = true; // bayangan untuk efek realistis
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.setPixelRatio(window.devicePixelRatio);
         document.body.appendChild(renderer.domElement);
 
-        // CSS2 Renderer untuk label teks
+        // CSS2 renderer untuk label teks
         const labelRenderer = new CSS2DRenderer();
         labelRenderer.setSize(window.innerWidth, window.innerHeight);
         labelRenderer.domElement.style.position = 'absolute';
@@ -148,343 +165,347 @@
         labelRenderer.domElement.style.pointerEvents = 'none';
         document.body.appendChild(labelRenderer.domElement);
 
-        // --- Kontrol Orbit dengan touch support ---
+        // --- 2. Orbit Controls dengan dukungan sentuh penuh ---
         const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;      // inertial movement
-        controls.dampingFactor = 0.05;
-        controls.rotateSpeed = 1.5;
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.rotateSpeed = 1.8;
         controls.zoomSpeed = 1.2;
-        controls.panSpeed = 0.8;
+        controls.panSpeed = 0.9;
         controls.enableZoom = true;
         controls.enableTouchRotate = true;
-        controls.autoRotate = false;
-        controls.target.set(0, 0.8, 0);
+        controls.touchRotate = true;
+        controls.target.set(0, 0.75, 0);
         
-        // Tombol reset kamera
-        document.getElementById('resetView').addEventListener('click', () => {
-            camera.position.set(4, 3, 5);
-            controls.target.set(0, 0.8, 0);
+        // Reset Kamera
+        document.getElementById('resetViewBtn').addEventListener('click', () => {
+            camera.position.set(4.2, 3.2, 4.8);
+            controls.target.set(0, 0.75, 0);
             controls.update();
-            document.getElementById('status-text').innerHTML = '🔄 Kamera direset | Lihat bebas';
+            const statusDiv = document.getElementById('statusMsg');
+            statusDiv.innerHTML = '🔄 Kamera kembali ke posisi awal';
             setTimeout(() => {
-                document.getElementById('status-text').innerHTML = '🦷 Model Gigi | Geser layar untuk rotasi';
-            }, 1500);
+                statusDiv.innerHTML = '🦷 Model siap | Geser / sentuh untuk eksplorasi';
+            }, 1800);
         });
 
-        // --- Pencahayaan (Lights) untuk efek 3D maksimal ---
-        // Ambient light
-        const ambientLight = new THREE.AmbientLight(0x404060);
-        scene.add(ambientLight);
-        
-        // Main directional light (bayangan)
-        const mainLight = new THREE.DirectionalLight(0xffffff, 1);
-        mainLight.position.set(3, 5, 2);
-        mainLight.castShadow = true;
-        mainLight.receiveShadow = false;
-        mainLight.shadow.mapSize.width = 1024;
-        mainLight.shadow.mapSize.height = 1024;
-        scene.add(mainLight);
-        
-        // Fill light dari bawah dan belakang
-        const fillLight = new THREE.PointLight(0xccaa88, 0.4);
-        fillLight.position.set(1, 2, 2);
-        scene.add(fillLight);
-        
-        // Back rim light
-        const rimLight = new THREE.PointLight(0x88aaff, 0.5);
-        rimLight.position.set(-1, 1.5, -2);
-        scene.add(rimLight);
-        
-        // Warm fill dari samping
-        const warmFill = new THREE.PointLight(0xffaa66, 0.3);
-        warmFill.position.set(1.5, 1, 1.8);
-        scene.add(warmFill);
-        
-        // Soft fill bawah
-        const bottomFill = new THREE.PointLight(0x6688aa, 0.25);
-        bottomFill.position.set(0, -1, 0.5);
+        // --- 3. Sistem Pencahayaan premium (medis & estetik) ---
+        // Ambient
+        const ambient = new THREE.AmbientLight(0x3a4a6e, 0.55);
+        scene.add(ambient);
+        // Key light (directional)
+        const keyLight = new THREE.DirectionalLight(0xfff5e0, 1.2);
+        keyLight.position.set(2.5, 4, 2);
+        keyLight.castShadow = true;
+        keyLight.receiveShadow = false;
+        keyLight.shadow.mapSize.width = 1024;
+        keyLight.shadow.mapSize.height = 1024;
+        scene.add(keyLight);
+        // Fill light hangat dari samping
+        const fillWarm = new THREE.PointLight(0xd9b48b, 0.55);
+        fillWarm.position.set(1.8, 1.2, 1.5);
+        scene.add(fillWarm);
+        // Cool back rim light
+        const rimCool = new THREE.PointLight(0x6c8ebf, 0.65);
+        rimCool.position.set(-1.5, 1.8, -2.2);
+        scene.add(rimCool);
+        // Soft bawah
+        const bottomFill = new THREE.PointLight(0x88aadd, 0.35);
+        bottomFill.position.set(0, -0.8, 0.4);
         scene.add(bottomFill);
+        // Efek accent
+        const accentLight = new THREE.PointLight(0xffaa66, 0.4);
+        accentLight.position.set(0.5, 1.2, 1.2);
+        scene.add(accentLight);
         
-        // --- Bantuan: grid dan ground refleksi (opsional, estetika) ---
-        const gridHelper = new THREE.GridHelper(8, 20, 0x88aaff, 0x335588);
-        gridHelper.position.y = -0.8;
+        // --- 4. Elemen dekoratif: grid halus dan alas reflektif ---
+        const gridHelper = new THREE.GridHelper(7, 24, 0x5f7faf, 0x2a4a6a);
+        gridHelper.position.y = -0.85;
         gridHelper.material.transparent = true;
-        gridHelper.material.opacity = 0.35;
+        gridHelper.material.opacity = 0.28;
         scene.add(gridHelper);
         
-        // Meja / alas halus untuk efek bayangan
-        const planeMat = new THREE.MeshStandardMaterial({ color: 0x112244, roughness: 0.4, metalness: 0.1, transparent: true, opacity: 0.6 });
-        const groundPlane = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), planeMat);
-        groundPlane.rotation.x = -Math.PI / 2;
-        groundPlane.position.y = -0.75;
-        groundPlane.receiveShadow = true;
-        scene.add(groundPlane);
+        const floorPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(5.5, 5.5),
+            new THREE.MeshStandardMaterial({ color: 0x102a3c, roughness: 0.45, metalness: 0.15, transparent: true, opacity: 0.45 })
+        );
+        floorPlane.rotation.x = -Math.PI / 2;
+        floorPlane.position.y = -0.82;
+        floorPlane.receiveShadow = true;
+        scene.add(floorPlane);
         
-        // --- Fungsi membuat material gigi dengan variasi warna (email gigi + sedikit kuning natural)---
-        const createToothMaterial = (baseColor = 0xf5f0e0, specular = 0xccbbaa, shininess = 60) => {
-            return new THREE.MeshStandardMaterial({
-                color: baseColor,
-                emissive: 0x000000,
-                roughness: 0.25,
-                metalness: 0.1,
-                flatShading: false,
-                emissiveIntensity: 0.02
-            });
-        };
+        // --- 5. Membuat material gigi yang natural ---
+        const materialHealthy = new THREE.MeshStandardMaterial({ color: 0xfaf3e0, roughness: 0.22, metalness: 0.08, emissive: 0x221100, emissiveIntensity: 0.02 });
+        const materialEnamel = new THREE.MeshStandardMaterial({ color: 0xfff8ec, roughness: 0.18, metalness: 0.05, emissiveIntensity: 0.01 });
+        const materialDark = new THREE.MeshStandardMaterial({ color: 0xe6d4b5, roughness: 0.3, metalness: 0.07 });
         
-        // Material gigi sehat standar
-        const healthyMat = createToothMaterial(0xf5f0e0, 0xeeddcc, 65);
-        const enamelMat = createToothMaterial(0xfff5e8, 0xffeedd, 70);
-        const darkerMat = createToothMaterial(0xeeddcc, 0xccaa99, 55); // untuk beberapa variasi
-        
-        // --- Fungsi membuat geometri gigi menggunakan bentuk custom (Group of meshes) agar lebih realistis---
-        // Karena membuat model gigi presisi butuh banyak mesh, kita akan buat beberapa bentuk ellipsoid dan silinder yang digabung.
-        function createTooth(x, y, z, scaleX = 1, scaleY = 1, scaleZ = 1, materialVariant = 'healthy', rotationY = 0) {
+        // Fungsi pembuat gigi dengan geometri komposit (lebih realistik)
+        function createTooth(x, y, z, scaleX = 1, scaleY = 1, scaleZ = 1, variant = 'healthy', rotY = 0) {
             const group = new THREE.Group();
+            let mainMat;
+            if (variant === 'dark') mainMat = materialDark;
+            else if (variant === 'enamel') mainMat = materialEnamel;
+            else mainMat = materialHealthy;
             
-            // Pilih material
-            let material;
-            if (materialVariant === 'dark') material = darkerMat;
-            else if (materialVariant === 'enamel') material = enamelMat;
-            else material = healthyMat;
-            
-            // Mahkota gigi (bentuk utama)
-            const crownGeo = new THREE.SphereGeometry(0.32, 32, 32);
-            const crown = new THREE.Mesh(crownGeo, material);
-            crown.scale.set(scaleX * 0.9, scaleY * 0.85, scaleZ * 0.9);
-            crown.position.y = 0.15;
+            // Crown (bagian mahkota)
+            const crownGeo = new THREE.SphereGeometry(0.33, 32, 32);
+            const crown = new THREE.Mesh(crownGeo, mainMat);
+            crown.scale.set(scaleX * 0.88, scaleY * 0.82, scaleZ * 0.88);
+            crown.position.y = 0.18;
             crown.castShadow = true;
-            crown.receiveShadow = false;
             group.add(crown);
             
-            // Bagian tengah / tubuh gigi (silinder melengkung)
-            const bodyGeo = new THREE.CylinderGeometry(0.28, 0.32, 0.45, 24);
-            const body = new THREE.Mesh(bodyGeo, material);
-            body.position.y = -0.1;
-            body.scale.set(scaleX, scaleY * 0.9, scaleZ);
+            // Body (silinder tengah)
+            const bodyGeo = new THREE.CylinderGeometry(0.29, 0.33, 0.48, 28);
+            const body = new THREE.Mesh(bodyGeo, mainMat);
+            body.position.y = -0.08;
+            body.scale.set(scaleX, scaleY * 0.85, scaleZ);
             body.castShadow = true;
             group.add(body);
             
-            // Akar gigi (kerucut)
-            const rootGeo = new THREE.ConeGeometry(0.22, 0.4, 24);
-            const root = new THREE.Mesh(rootGeo, material);
-            root.position.y = -0.45;
-            root.scale.set(scaleX * 0.9, scaleY, scaleZ * 0.9);
+            // Root (akar)
+            const rootGeo = new THREE.ConeGeometry(0.24, 0.44, 28);
+            const root = new THREE.Mesh(rootGeo, mainMat);
+            root.position.y = -0.48;
+            root.scale.set(scaleX * 0.92, scaleY, scaleZ * 0.92);
             root.castShadow = true;
             group.add(root);
             
-            // Sedikit tonjolan / detail (bentuk kecil di mahkota)
-            const bumpGeo = new THREE.SphereGeometry(0.12, 16);
-            const bump = new THREE.Mesh(bumpGeo, material);
-            bump.position.set(0, 0.38, 0.18);
-            bump.scale.set(0.6, 0.4, 0.5);
+            // Detail tonjolan kecil di mahkota
+            const bumpGeo = new THREE.SphereGeometry(0.11, 20);
+            const bump = new THREE.Mesh(bumpGeo, mainMat);
+            bump.position.set(0, 0.42, 0.19);
+            bump.scale.set(0.65, 0.45, 0.55);
             bump.castShadow = true;
             group.add(bump);
             
             group.position.set(x, y, z);
-            group.rotation.y = rotationY;
-            group.userData = { isTooth: true, variant: materialVariant };
-            
+            group.rotation.y = rotY;
+            group.userData = { variant, originalMat: mainMat };
             return group;
         }
         
-        // --- Membuat deretan gigi (arsir rahang bawah dan atas dengan model sederhana namun representatif) ---
+        // --- 6. Data posisi gigi (realistis, rahang atas & bawah) ---
+        // Rahang Bawah (mandibula) - y sekitar 0.15 ~ 0.25
+        const lowerJawSet = [
+            { x: -0.98, z: -0.38, y: 0.16, sx: 0.86, sy: 0.81, sz: 0.88, var: 'healthy', rot: 0.05 },
+            { x: -0.58, z: -0.42, y: 0.19, sx: 0.81, sy: 0.86, sz: 0.85, var: 'healthy', rot: 0.02 },
+            { x: -0.18, z: -0.44, y: 0.21, sx: 0.82, sy: 0.87, sz: 0.86, var: 'enamel', rot: 0 },
+            { x: 0.22, z: -0.44, y: 0.21, sx: 0.82, sy: 0.87, sz: 0.86, var: 'healthy', rot: 0 },
+            { x: 0.62, z: -0.42, y: 0.19, sx: 0.81, sy: 0.86, sz: 0.85, var: 'healthy', rot: -0.02 },
+            { x: 1.02, z: -0.38, y: 0.16, sx: 0.86, sy: 0.81, sz: 0.88, var: 'healthy', rot: -0.05 },
+            // taring & premolar bawah
+            { x: -1.28, z: -0.22, y: 0.13, sx: 0.91, sy: 0.91, sz: 0.92, var: 'healthy', rot: 0.1 },
+            { x: 1.32, z: -0.22, y: 0.13, sx: 0.91, sy: 0.91, sz: 0.92, var: 'healthy', rot: -0.1 },
+            { x: -1.55, z: 0.02, y: 0.11, sx: 0.96, sy: 0.93, sz: 0.95, var: 'dark', rot: 0.12 },
+            { x: 1.6, z: 0.02, y: 0.11, sx: 0.96, sy: 0.93, sz: 0.95, var: 'healthy', rot: -0.12 },
+            { x: -1.7, z: 0.38, y: 0.09, sx: 1.02, sy: 0.96, sz: 1.0, var: 'healthy', rot: 0.08 },
+            { x: 1.74, z: 0.38, y: 0.09, sx: 1.02, sy: 0.96, sz: 1.0, var: 'healthy', rot: -0.08 },
+        ];
+        
+        // Rahang Atas (maksila) - y sekitar 0.7 ~ 0.85
+        const upperJawSet = [
+            { x: -0.98, z: -0.32, y: 0.7, sx: 0.86, sy: 0.84, sz: 0.88, var: 'healthy', rot: -0.03 },
+            { x: -0.58, z: -0.36, y: 0.72, sx: 0.81, sy: 0.87, sz: 0.85, var: 'healthy', rot: -0.01 },
+            { x: -0.18, z: -0.38, y: 0.74, sx: 0.82, sy: 0.88, sz: 0.86, var: 'enamel', rot: 0 },
+            { x: 0.22, z: -0.38, y: 0.74, sx: 0.82, sy: 0.88, sz: 0.86, var: 'healthy', rot: 0 },
+            { x: 0.62, z: -0.36, y: 0.72, sx: 0.81, sy: 0.87, sz: 0.85, var: 'healthy', rot: 0.01 },
+            { x: 1.02, z: -0.32, y: 0.7, sx: 0.86, sy: 0.84, sz: 0.88, var: 'healthy', rot: 0.03 },
+            { x: -1.28, z: -0.16, y: 0.67, sx: 0.89, sy: 0.91, sz: 0.91, var: 'healthy', rot: 0.09 },
+            { x: 1.32, z: -0.16, y: 0.67, sx: 0.89, sy: 0.91, sz: 0.91, var: 'healthy', rot: -0.09 },
+            { x: -1.55, z: 0.08, y: 0.64, sx: 0.96, sy: 0.95, sz: 0.96, var: 'healthy', rot: 0.1 },
+            { x: 1.6, z: 0.08, y: 0.64, sx: 0.96, sy: 0.95, sz: 0.96, var: 'healthy', rot: -0.1 },
+            { x: -1.7, z: 0.44, y: 0.62, sx: 1.02, sy: 0.98, sz: 1.0, var: 'dark', rot: 0.07 },   // gigi bermasalah contoh
+            { x: 1.74, z: 0.44, y: 0.62, sx: 1.02, sy: 0.98, sz: 1.0, var: 'healthy', rot: -0.07 },
+        ];
+        
+        const allTeeth = [];
         const teethGroup = new THREE.Group();
         
-        // Data posisi gigi (x, z, tinggi y, skala, variant, rotasi) - untuk rahang bawah dan atas
-        // Baris bawah (mandibula) y sekitar 0.2
-        const lowerJaw = [
-            { x: -0.95, z: -0.35, y: 0.15, scaleX: 0.85, scaleY: 0.8, variant: 'healthy', rot: 0.05 }, // gigi seri kiri
-            { x: -0.55, z: -0.4, y: 0.18, scaleX: 0.8, scaleY: 0.85, variant: 'healthy', rot: 0 },
-            { x: -0.15, z: -0.42, y: 0.2, scaleX: 0.82, scaleY: 0.85, variant: 'enamel', rot: 0 },
-            { x: 0.25, z: -0.42, y: 0.2, scaleX: 0.82, scaleY: 0.85, variant: 'healthy', rot: 0 },
-            { x: 0.65, z: -0.4, y: 0.18, scaleX: 0.8, scaleY: 0.85, variant: 'healthy', rot: 0 },
-            { x: 1.05, z: -0.35, y: 0.15, scaleX: 0.85, scaleY: 0.8, variant: 'healthy', rot: -0.05 },
-            // gigi taring dan premolar bawah
-            { x: -1.25, z: -0.2, y: 0.12, scaleX: 0.9, scaleY: 0.9, variant: 'healthy', rot: 0.1 },
-            { x: 1.35, z: -0.2, y: 0.12, scaleX: 0.9, scaleY: 0.9, variant: 'healthy', rot: -0.1 },
-            { x: -1.5, z: 0.05, y: 0.1, scaleX: 0.95, scaleY: 0.92, variant: 'dark', rot: 0.1 }, // gigi geraham kiri bawah
-            { x: 1.6, z: 0.05, y: 0.1, scaleX: 0.95, scaleY: 0.92, variant: 'healthy', rot: -0.1 },
-            { x: -1.65, z: 0.4, y: 0.08, scaleX: 1.0, scaleY: 0.95, variant: 'healthy', rot: 0.05 },
-            { x: 1.75, z: 0.4, y: 0.08, scaleX: 1.0, scaleY: 0.95, variant: 'healthy', rot: -0.05 },
-        ];
-        
-        // Baris atas (maksila) y lebih tinggi ~0.7
-        const upperJaw = [
-            { x: -0.95, z: -0.3, y: 0.68, scaleX: 0.85, scaleY: 0.82, variant: 'healthy', rot: -0.02 },
-            { x: -0.55, z: -0.35, y: 0.7, scaleX: 0.8, scaleY: 0.85, variant: 'healthy', rot: 0 },
-            { x: -0.15, z: -0.37, y: 0.72, scaleX: 0.82, scaleY: 0.87, variant: 'enamel', rot: 0 },
-            { x: 0.25, z: -0.37, y: 0.72, scaleX: 0.82, scaleY: 0.87, variant: 'healthy', rot: 0 },
-            { x: 0.65, z: -0.35, y: 0.7, scaleX: 0.8, scaleY: 0.85, variant: 'healthy', rot: 0 },
-            { x: 1.05, z: -0.3, y: 0.68, scaleX: 0.85, scaleY: 0.82, variant: 'healthy', rot: 0.02 },
-            // gigi taring dan premolar atas
-            { x: -1.25, z: -0.15, y: 0.65, scaleX: 0.88, scaleY: 0.9, variant: 'healthy', rot: 0.08 },
-            { x: 1.35, z: -0.15, y: 0.65, scaleX: 0.88, scaleY: 0.9, variant: 'healthy', rot: -0.08 },
-            { x: -1.5, z: 0.1, y: 0.62, scaleX: 0.95, scaleY: 0.94, variant: 'healthy', rot: 0.08 },
-            { x: 1.6, z: 0.1, y: 0.62, scaleX: 0.95, scaleY: 0.94, variant: 'healthy', rot: -0.08 },
-            { x: -1.65, z: 0.45, y: 0.6, scaleX: 1.0, scaleY: 0.96, variant: 'dark', rot: 0.05 }, // gigi bermasalah (contoh)
-            { x: 1.75, z: 0.45, y: 0.6, scaleX: 1.0, scaleY: 0.96, variant: 'healthy', rot: -0.05 },
-        ];
-        
-        // Simpan referensi gigi untuk animasi highlight
-        const toothMeshes = [];
-        
-        lowerJaw.forEach(pos => {
-            const tooth = createTooth(pos.x, pos.y, pos.z, pos.scaleX, pos.scaleY, 0.9, pos.variant, pos.rot);
+        lowerJawSet.forEach(t => {
+            const tooth = createTooth(t.x, t.y, t.z, t.sx, t.sy, t.sz, t.var, t.rot);
             teethGroup.add(tooth);
-            toothMeshes.push(tooth);
+            allTeeth.push(tooth);
+        });
+        upperJawSet.forEach(t => {
+            const tooth = createTooth(t.x, t.y, t.z, t.sx, t.sy, t.sz, t.var, t.rot);
+            teethGroup.add(tooth);
+            allTeeth.push(tooth);
         });
         
-        upperJaw.forEach(pos => {
-            const tooth = createTooth(pos.x, pos.y, pos.z, pos.scaleX, pos.scaleY, 0.9, pos.variant, pos.rot);
-            teethGroup.add(tooth);
-            toothMeshes.push(tooth);
-        });
-        
-        // Tambahkan gigi geraham bungsu extra untuk kelengkapan (opsional)
-        const extraTooth1 = createTooth(-1.9, 0.55, 0.7, 0.95, 0.92, 1.0, 'healthy', 0.15);
-        const extraTooth2 = createTooth(2.0, 0.55, 0.7, 0.95, 0.92, 1.0, 'healthy', -0.15);
-        const extraTooth3 = createTooth(-1.85, 0.05, 0.1, 0.98, 0.9, 0.98, 'healthy', 0.12);
-        const extraTooth4 = createTooth(1.95, 0.05, 0.1, 0.98, 0.9, 0.98, 'healthy', -0.12);
-        teethGroup.add(extraTooth1, extraTooth2, extraTooth3, extraTooth4);
-        toothMeshes.push(extraTooth1, extraTooth2, extraTooth3, extraTooth4);
+        // Tambahan gigi geraham ekstra (lebih lengkap)
+        const extra1 = createTooth(-1.92, 0.58, 0.72, 0.97, 0.94, 0.98, 'healthy', 0.14);
+        const extra2 = createTooth(2.02, 0.58, 0.72, 0.97, 0.94, 0.98, 'healthy', -0.14);
+        const extra3 = createTooth(-1.88, 0.07, 0.08, 0.99, 0.92, 0.96, 'healthy', 0.1);
+        const extra4 = createTooth(1.98, 0.07, 0.08, 0.99, 0.92, 0.96, 'healthy', -0.1);
+        teethGroup.add(extra1, extra2, extra3, extra4);
+        allTeeth.push(extra1, extra2, extra3, extra4);
         
         scene.add(teethGroup);
         
-        // --- Label CSS2D untuk beberapa gigi penting (arah / nama gigi)---
-        function makeLabel(text, x, y, z, color = '#ffdd99') {
+        // --- 7. Label CSS2D Interaktif (nama area gigi)---
+        function addLabel(text, x, y, z, color = '#ffbc6e') {
             const div = document.createElement('div');
             div.textContent = text;
+            div.style.backgroundColor = 'rgba(10, 20, 35, 0.8)';
             div.style.color = color;
-            div.style.fontSize = '14px';
-            div.style.fontWeight = 'bold';
-            div.style.textShadow = '1px 1px 0px black';
-            div.style.background = 'rgba(0,0,0,0.6)';
-            div.style.padding = '2px 8px';
-            div.style.borderRadius = '20px';
+            div.style.fontSize = '13px';
+            div.style.fontWeight = '600';
+            div.style.padding = '4px 12px';
+            div.style.borderRadius = '24px';
             div.style.borderLeft = `3px solid ${color}`;
-            div.style.fontFamily = 'sans-serif';
-            div.style.backdropFilter = 'blur(4px)';
+            div.style.backdropFilter = 'blur(8px)';
+            div.style.fontFamily = 'system-ui, sans-serif';
+            div.style.boxShadow = '0 2px 8px rgba(0,0,0,0.2)';
+            div.style.pointerEvents = 'none';
             const label = new CSS2DObject(div);
             label.position.set(x, y, z);
             scene.add(label);
             return label;
         }
         
-        makeLabel('Gigi Seri', -0.9, 1.0, -0.6, '#ffaa66');
-        makeLabel('Gigi Taring', -1.3, 0.95, -0.3, '#ffaa66');
-        makeLabel('Geraham', -1.7, 0.85, 0.5, '#ffaa66');
-        makeLabel('Geraham Belakang', 1.85, 0.85, 0.65, '#ffaa66');
-        makeLabel('Area Karies (Contoh)', -1.7, 0.25, 0.8, '#ff8888');
+        addLabel('🦷 Gigi Seri', -0.85, 1.05, -0.7, '#ffaa66');
+        addLabel('🦷 Taring', -1.35, 1.0, -0.35, '#ffaa66');
+        addLabel('🦷 Premolar', -1.6, 0.9, 0.05, '#ffaa66');
+        addLabel('🦷 Geraham', -1.82, 0.85, 0.6, '#ffaa66');
+        addLabel('⚠️ Area Karies (contoh)', -1.85, 0.45, 0.92, '#ff7777');
+        addLabel('Geraham Bungsu', 2.1, 0.85, 0.88, '#88aaff');
         
-        // --- Efek highlight untuk gigi bermasalah (warna merah menyala sementara)---
-        let highlightActive = false;
-        let originalMaterials = new Map(); // simpan material asli
+        // --- 8. Efek partikel (nuansa medis) ---
+        const particleCount = 400;
+        const particleGeo = new THREE.BufferGeometry();
+        const particlePositions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+            particlePositions[i*3] = (Math.random() - 0.5) * 7.5;
+            particlePositions[i*3+1] = Math.random() * 2.8;
+            particlePositions[i*3+2] = (Math.random() - 0.5) * 6 - 0.5;
+        }
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+        const particleMatGlow = new THREE.PointsMaterial({ color: 0x6d9eff, size: 0.018, transparent: true, opacity: 0.45 });
+        const particleSystem = new THREE.Points(particleGeo, particleMatGlow);
+        scene.add(particleSystem);
         
-        const highlightBtn = document.getElementById('highlightBtn');
-        highlightBtn.addEventListener('click', () => {
-            if (highlightActive) {
-                // Kembalikan material asli
-                toothMeshes.forEach(mesh => {
-                    mesh.children.forEach(child => {
-                        if (child.isMesh && originalMaterials.has(child)) {
-                            child.material = originalMaterials.get(child);
-                        }
-                    });
-                });
-                highlightActive = false;
-                highlightBtn.style.background = '#ff9800';
-                document.getElementById('status-text').innerHTML = '🔍 Sorotan dinonaktifkan | Kondisi normal';
-                setTimeout(() => {
-                    if(!highlightActive) document.getElementById('status-text').innerHTML = '🦷 Model Gigi | Geser layar untuk rotasi';
-                }, 1800);
-            } else {
-                // Sorot beberapa gigi "bermasalah": gigi dark variant (posisi geraham atas kiri dan gigi bawah tertentu)
-                // Cari gigi dengan variant 'dark' dan beberapa random untuk demo
-                let highlightedCount = 0;
-                toothMeshes.forEach(mesh => {
-                    if (mesh.userData.variant === 'dark') {
-                        mesh.children.forEach(child => {
-                            if (child.isMesh) {
-                                if (!originalMaterials.has(child)) originalMaterials.set(child, child.material);
-                                const highlightMat = new THREE.MeshStandardMaterial({
-                                    color: 0xff3366,
-                                    emissive: 0x441122,
-                                    emissiveIntensity: 0.45,
-                                    roughness: 0.2,
-                                    metalness: 0.05
-                                });
-                                child.material = highlightMat;
-                                highlightedCount++;
-                            }
-                        });
+        // Lingkaran halo (efek sinar di sekitar rongga mulut)
+        const ringGeo = new THREE.TorusGeometry(1.35, 0.028, 64, 200);
+        const ringMat = new THREE.MeshStandardMaterial({ color: 0x3f8eff, emissive: 0x12457a, emissiveIntensity: 0.65 });
+        const medicalRing = new THREE.Mesh(ringGeo, ringMat);
+        medicalRing.position.set(0, 0.55, -0.3);
+        medicalRing.rotation.x = Math.PI / 2.2;
+        scene.add(medicalRing);
+        
+        // --- 9. Highlight Gigi Bermasalah (simulasi) ---
+        let highlightMode = false;
+        const originalMaterialMap = new Map(); // simpan material asli setiap mesh child
+        
+        // Fungsi untuk menyimpan material asli dari semua child mesh di semua gigi
+        function storeOriginalMaterials() {
+            allTeeth.forEach(tooth => {
+                tooth.children.forEach(child => {
+                    if (child.isMesh && !originalMaterialMap.has(child.uuid)) {
+                        originalMaterialMap.set(child.uuid, child.material);
                     }
                 });
-                // tambahkan satu gigi seri depan yang agak kusam sebagai indikasi (untuk edukasi)
-                const frontTooth = toothMeshes.find(t => t.position.x > -0.3 && t.position.x < 0.3 && t.position.y > 0.6);
-                if (frontTooth) {
-                    frontTooth.children.forEach(child => {
+            });
+        }
+        
+        function applyHighlight() {
+            storeOriginalMaterials();
+            let highlightedCount = 0;
+            allTeeth.forEach(tooth => {
+                // gigi dengan variant 'dark' dianggap bermasalah + tambahan gigi posisi tertentu
+                const isProblem = (tooth.userData.variant === 'dark') || 
+                                  (Math.abs(tooth.position.x - (-1.7)) < 0.3 && tooth.position.y > 0.5) ||
+                                  (tooth.position.x > 1.6 && tooth.position.y < 0.2);
+                if (isProblem) {
+                    tooth.children.forEach(child => {
                         if (child.isMesh) {
-                            if (!originalMaterials.has(child)) originalMaterials.set(child, child.material);
-                            const warnMat = new THREE.MeshStandardMaterial({ color: 0xffaa77, emissive: 0x442200, emissiveIntensity: 0.2 });
-                            child.material = warnMat;
-         }
+                            const highlightMat = new THREE.MeshStandardMaterial({
+                                color: 0xff4455,
+                                emissive: 0x551122,
+                                emissiveIntensity: 0.5,
+                                roughness: 0.25,
+                                metalness: 0.05
+                            });
+                            child.material = highlightMat;
+                            highlightedCount++;
+                        }
                     });
                 }
-                highlightActive = true;
-                highlightBtn.style.background = '#f44336';
-                document.getElementById('status-text').innerHTML = `⚠️ Sorot aktif: ${highlightedCount} gigi bermasalah (simulasi) | Klik lagi untuk normal`;
+            });
+            // tambahkan gigi depan sedikit efek peringatan (opsional)
+            const frontTooth = allTeeth.find(t => Math.abs(t.position.x) < 0.4 && t.position.y > 0.65);
+            if (frontTooth) {
+                frontTooth.children.forEach(child => {
+                    if (child.isMesh) {
+                        const warnMat = new THREE.MeshStandardMaterial({ color: 0xffaa77, emissive: 0x442200, emissiveIntensity: 0.3 });
+                        child.material = warnMat;
+                        highlightedCount++;
+           }
+                });
+            }
+            document.getElementById('statusMsg').innerHTML = `⚠️ SOROT AKTIF: ${Math.floor(highlightedCount/3)}+ gigi bermasalah (simulasi)`;
+            return highlightedCount;
+        }
+        
+        function resetMaterials() {
+            allTeeth.forEach(tooth => {
+                tooth.children.forEach(child => {
+                    if (child.isMesh && originalMaterialMap.has(child.uuid)) {
+                        child.material = originalMaterialMap.get(child.uuid);
+                    } else if (child.isMesh && !originalMaterialMap.has(child.uuid)) {
+                        // fallback ke material sehat
+                        child.material = materialHealthy;
+                    }
+                });
+            });
+            document.getElementById('statusMsg').innerHTML = '✅ Kondisi normal | Sorotan dinonaktifkan';
+            setTimeout(() => {
+                if (!highlightMode) document.getElementById('statusMsg').innerHTML = '🦷 Model siap | Geser / sentuh untuk eksplorasi';
+            }, 1800);
+        }
+        
+        const highlightButton = document.getElementById('highlightBtn');
+        highlightButton.addEventListener('click', () => {
+            if (highlightMode) {
+                resetMaterials();
+                highlightMode = false;
+                highlightButton.style.background = '#dc2626';
+                highlightButton.textContent = '⚠️ Sorot Gigi Bermasalah';
+            } else {
+                applyHighlight();
+                highlightMode = true;
+                highlightButton.style.background = '#a51c1c';
+                highlightButton.textContent = '✅ Kembalikan Normal';
             }
         });
         
-        // --- Animasi partikel efek kebersihan (menambah kesan interaktif)---
-        const particleCount = 300;
-        const particleGeometry = new THREE.BufferGeometry();
-        const particlePositions = new Float32Array(particleCount * 3);
-        for (let i = 0; i < particleCount; i++) {
-            particlePositions[i*3] = (Math.random() - 0.5) * 6;
-            particlePositions[i*3+1] = Math.random() * 2.5;
-            particlePositions[i*3+2] = (Math.random() - 0.5) * 5 - 1;
-        }
-        particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-        const particleMat = new THREE.PointsMaterial({ color: 0x88ccff, size: 0.02, transparent: true, opacity: 0.5 });
-        const particles = new THREE.Points(particleGeometry, particleMat);
-        scene.add(particles);
+        // --- 10. Animasi & efek dinamis (cahaya berdenyut, partikel bergerak, ring berotasi)---
+        let clock = new THREE.Clock();
         
-        // --- Efek sinar / lingkaran cahaya di sekitar area mulut (efek medis)---
-        const ringGeo = new THREE.TorusGeometry(1.2, 0.03, 64, 200);
-        const ringMat = new THREE.MeshStandardMaterial({ color: 0x3a86ff, emissive: 0x0a2350, emissiveIntensity: 0.6 });
-        const haloRing = new THREE.Mesh(ringGeo, ringMat);
-        haloRing.position.set(0, 0.45, -0.2);
-        haloRing.rotation.x = Math.PI / 2;
-        scene.add(haloRing);
-        
-        // Animasi ring berputar
-        let time = 0;
-        
-        // --- Tambahan untuk memberi kesan "bisa disentuh": interaksi hover tidak langsung via orbit sudah mencakup touch---
-        // Tapi kita tambah efek pulse ring saat direset atau highlight
-        
-        // --- Animasi dan Render Loop---
         function animate() {
-            requestAnimationFrame(animate);
-            time += 0.012;
+            const delta = clock.getDelta();
+            const elapsedTime = performance.now() / 1000;
             
-            // Animasi halus untuk partikel berotasi dan ring berotasi
-            particles.rotation.y = time * 0.1;
-            particles.rotation.x = Math.sin(time * 0.2) * 0.1;
-            haloRing.rotation.z = time * 0.3;
-            haloRing.material.emissiveIntensity = 0.5 + Math.sin(time * 3) * 0.2;
+            // Animasi ring berputar dan intensitas
+            medicalRing.rotation.z = elapsedTime * 0.5;
+            medicalRing.material.emissiveIntensity = 0.55 + Math.sin(elapsedTime * 3) * 0.2;
             
-            // Efek floating kecil untuk gigi (gerakan sangat halus, memberikan kesan hidup)
-            toothMeshes.forEach((tooth, idx) => {
-                tooth.position.y += Math.sin(time * 1.5 + idx) * 0.0008;
+            // Partikel bergerak halus
+            particleSystem.rotation.y = elapsedTime * 0.08;
+            particleSystem.rotation.x = Math.sin(elapsedTime * 0.2) * 0.1;
+            
+            // Efek floating kecil pada gigi (memberi kesan hidup & interaktif)
+            allTeeth.forEach((tooth, idx) => {
+                tooth.position.y += Math.sin(elapsedTime * 1.2 + idx) * 0.0006;
             });
-
-    // Update kontrol dan render
-            controls.update(); // untuk damping dan interaksi
+            
+            // Pencahayaan accent berubah perlahan
+            accentLight.intensity = 0.45 + Math.sin(elapsedTime * 1.8) * 0.12;
+            
+            controls.update(); // update orbit (touch support)
             renderer.render(scene, camera);
             labelRenderer.render(scene, camera);
+            requestAnimationFrame(animate);
         }
         
         animate();
@@ -498,19 +519,18 @@
             labelRenderer.setSize(window.innerWidth, window.innerHeight);
         }
         
-        // Pesan awal di console
-        console.log('3D Dental Visualizer Siap | Sentuh/drag untuk memeriksa gigi pasien');
+        // Pesan selamat datang di console
+        console.log('✅ 3D Dental Ready | Model gigi interaktif siap digunakan. Sentuh/drag untuk inspeksi pasien.');
         
-        // Tambahan: efek notifikasi singkat untuk sentuhan pertama (tidak mengganggu)
+        // Notifikasi singkat untuk touch device
         setTimeout(() => {
-            const statusDiv = document.getElementById('status-text');
-            statusDiv.innerHTML = '👆 Coba sentuh dan putar model gigi!';
+            const msgDiv = document.getElementById('statusMsg');
+            msgDiv.innerHTML = '👆 Coba putar model dengan sentuhan!';
             setTimeout(() => {
-                if (statusDiv.innerHTML === '👆 Coba sentuh dan putar model gigi!') 
-                    statusDiv.innerHTML = '🦷 Model Gigi | Geser layar untuk rotasi';
-            }, 2500);
-        }, 1000);
-        
+                if (msgDiv.innerHTML === '👆 Coba putar model dengan sentuhan!') 
+                    msgDiv.innerHTML = '🦷 Model siap | Geser / sentuh untuk eksplorasi';
+            }, 2200);
+        }, 1200);
     </script>
 </body>
-</html>   
+</html>
